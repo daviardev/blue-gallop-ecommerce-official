@@ -1,4 +1,4 @@
-import { materialData } from "@/types/material";
+import { materialData } from "@/Editor/types/material.types";
 
 import { motion } from "motion/react";
 import { FaArrowRight } from "react-icons/fa";
