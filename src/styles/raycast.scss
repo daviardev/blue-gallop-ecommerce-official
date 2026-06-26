@@ -1,0 +1,235 @@
+/* Estilos específicos para PermanentCommandPalette - Sincronizados con tema oscuro premium */
+.raycastContainer {
+  --gray1: #141110; /* --bg-background */
+  --gray2: rgba(237, 236, 236, 0.02); /* Translucent primary fallback */
+  --gray3: rgba(237, 236, 236, 0.05);
+  --gray4: rgba(237, 236, 236, 0.08); /* Highlight bg */
+  --gray6: rgba(237, 236, 236, 0.1); /* Border color */
+  --gray9: #6b7280;
+  --gray11: #9fa0a0;
+  --gray12: #edecec; /* --color-primary */
+  --blue-accent: #3b82f6;
+
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background: rgba(20, 17, 16, 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 20px;
+  padding: 8px 0;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--gray6);
+  border: 1px solid var(--gray6);
+  position: relative;
+  outline: none;
+  font-family: "DM Sans", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.raycastContainer [cmdk-root] {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  outline: none;
+}
+
+.raycastContainer [cmdk-input] {
+  border: none;
+  width: 100%;
+  font-size: 16px;
+  padding: 16px 20px;
+  outline: none;
+  background: transparent;
+  color: var(--gray12);
+  caret-color: var(--blue-accent);
+}
+
+.raycastContainer [cmdk-input]::placeholder {
+  color: rgba(237, 236, 236, 0.3);
+}
+
+.raycastContainer [cmdk-list] {
+  padding: 0 12px;
+  height: min(450px, 60vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block-end: 40px;
+  transition: 100ms ease;
+  transition-property: height;
+  padding-bottom: 40px;
+}
+
+.raycastContainer [cmdk-item] {
+  cursor: pointer;
+  height: auto;
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  color: var(--gray12);
+  user-select: none;
+  will-change: background, transform;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 4px;
+}
+
+.raycastContainer [cmdk-item]:first-child {
+  margin-top: 8px;
+}
+
+.raycastContainer [cmdk-item][aria-selected="true"] {
+  background: var(--gray4);
+  color: var(--gray12);
+  transform: scale(1.01);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.raycastContainer [cmdk-item][aria-selected="true"] mark {
+  background: var(--blue-accent);
+  color: white;
+}
+
+.raycastContainer [cmdk-item][data-disabled="true"] {
+  color: var(--gray9);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.raycastContainer [cmdk-group-heading] {
+  user-select: none;
+  font-size: 11px;
+  color: var(--gray11);
+  padding: 12px 12px 6px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: "Rubik", sans-serif;
+}
+
+.raycastContainer [cmdk-empty] {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  white-space: pre-wrap;
+  color: var(--gray11);
+  text-align: center;
+  padding: 0 40px;
+}
+
+.raycastContainer [cmdk-raycast-meta] {
+  margin-left: auto;
+  color: var(--gray11);
+  font-size: 12px;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  background: var(--gray3);
+  border-radius: 6px;
+}
+
+.raycastContainer mark {
+  background: rgba(59, 130, 246, 0.2);
+  color: var(--blue-accent);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.raycastContainer [cmdk-raycast-loader] {
+  border: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue-accent), transparent);
+  position: relative;
+  overflow: visible;
+  display: block;
+  margin: 0;
+  animation: loading 1.5s infinite linear;
+}
+
+@keyframes loading {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.raycastContainer [cmdk-raycast-footer] {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  width: 100%;
+  position: absolute;
+  background: rgba(20, 17, 16, 0.95);
+  bottom: 0;
+  padding: 0 16px;
+  border-top: 1px solid var(--gray6);
+  border-radius: 0 0 20px 20px;
+}
+
+.raycastContainer [cmdk-raycast-footer] svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gray11);
+  margin-right: auto;
+}
+
+.raycastContainer [cmdk-raycast-footer] hr {
+  height: 16px;
+  width: 1px;
+  border: 0;
+  background: var(--gray6);
+  margin: 0 12px;
+}
+
+.raycastContainer [cmdk-raycast-open-trigger],
+.raycastContainer [cmdk-raycast-subcommand-trigger] {
+  color: var(--gray11);
+  padding: 0 8px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 12px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.raycastContainer [cmdk-raycast-subcommand-trigger]:hover,
+.raycastContainer [cmdk-raycast-open-trigger]:hover {
+  background: var(--gray3);
+  color: var(--gray12);
+}
+
+.raycastContainer kbd {
+  font-family: inherit;
+  background: var(--gray4);
+  color: var(--gray12);
+  height: 20px;
+  min-width: 20px;
+  border-radius: 5px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid var(--gray6);
+}
+
+.raycastContainer [cmdk-raycast-top-shine] {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0), var(--blue-accent), rgba(56, 189, 248, 0));
+  height: 1px;
+  width: 100%;
+  position: absolute;
+  top: -1px;
+  opacity: 0.5;
+}
+

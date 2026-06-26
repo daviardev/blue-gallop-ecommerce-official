@@ -1,0 +1,65 @@
+<script is:inline>
+  let pagefindLoaded = false;
+  let pagefindLoadPromise = null;
+
+  async function initPagefind() {
+    if (pagefindLoaded && window.pagefind) {
+      return window.pagefind;
+    }
+
+    if (pagefindLoadPromise) {
+      return pagefindLoadPromise;
+    }
+
+    pagefindLoadPromise = (async () => {
+      try {
+        // Intentar cargar pagefind desde diferentes rutas posibles
+        let pagefindModule;
+        try {
+          pagefindModule = await import("/pagefind/pagefind.js");
+        } catch (error) {
+          try {
+            pagefindModule = await import("./pagefind/pagefind.js");
+          } catch (error2) {
+            throw error2;
+          }
+        }
+
+        window.pagefind = pagefindModule;
+
+        if (window.pagefind && typeof window.pagefind.init === "function") {
+          // Inicializar con idioma específico
+          await window.pagefind.init({
+            bundlePath: "/pagefind/",
+            language: "es",
+          });
+
+          // Test that search function is available
+          if (typeof window.pagefind.search === "function") {
+            pagefindLoaded = true;
+          }
+        }
+
+        return window.pagefind;
+      } catch (error) {
+        pagefindLoadPromise = null;
+        throw error;
+      }
+    })();
+
+    return pagefindLoadPromise;
+  }
+
+  // Inicializar cuando el DOM esté listo
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(initPagefind, 100); // Pequeño delay para asegurar que todo esté cargado
+    });
+  } else {
+    // DOM ya está listo
+    setTimeout(initPagefind, 100);
+  }
+
+  // Exponer función para reinicializar si es necesario
+  window.reinitPagefind = initPagefind;
+</script>

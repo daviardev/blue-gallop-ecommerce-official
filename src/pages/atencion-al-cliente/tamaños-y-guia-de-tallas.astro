@@ -1,0 +1,25 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import GuideSizes from "@/contents/tamaños-y-guia-de-tallas.mdx";
+import DynamicToc from "@/components/dynamic-tot";
+---
+
+<Layout
+  title="Guía de Tallas y Cuidados • Blue Gallop"
+  description="Encuentra la guía completa de medidas y cuidados para nuestras camisetas premium."
+>
+  <article>
+    <div class="text-center mb-16">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/10 bg-primary/5 text-primary/60 text-sm mb-4">
+        📏 Medidas y Cuidado
+      </span>
+      <h1>Guía de <span class="text-primary/90">Tallas y Cuidado</span></h1>
+    </div>
+
+    <DynamicToc title="Métricas y medidas" client:load />
+
+    <div class="mt-12">
+      <GuideSizes />
+    </div>
+  </article>
+</Layout>

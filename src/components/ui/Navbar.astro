@@ -1,0 +1,172 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+---
+
+<div class="bg-linear-to-r z-50 from-slate-950 via-slate-900 to-slate-950 border-b border-slate-800/50 flex items-center justify-between px-6 py-4" aria-label="navbar">
+  <a href="/" class="group flex items-center gap-2" title="Blue Gallop">
+    <Image
+      src="/favicon.svg"
+      alt="Blue Gallop"
+      class="h-10 w-10 transition-all duration-300 group-hover:opacity-80"
+      width={100}
+      height={100}
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    />
+    <h6 class="text-slate-50 hidden text-lg font-medium tracking-tight sm:inline">Blue Gallop</h6>
+  </a>
+
+  <nav class="hidden lg:block" aria-label="Enlaces a páginas">
+    <ul class="flex items-center gap-8">
+      <li>
+        <a
+          href="/diseñar-ahora"
+          title="Diseña Ahora"
+          class="inline-flex items-center gap-2 text-slate-100 text-sm font-medium transition-all duration-300 hover:text-slate-200 border-b-2 border-transparent hover:border-slate-400"
+        >
+          <Icon name="menu/create-design" class="h-4 w-4" />
+          Diseña Ahora
+        </a>
+      </li>
+      <li>
+        <a
+          href="/galeria"
+          title="Galería"
+          class="inline-flex items-center gap-2 text-slate-400 text-sm font-medium transition-all duration-300 hover:text-slate-200"
+        >
+          <Icon name="menu/gallery" class="h-4 w-4" />
+          Galería
+        </a>
+      </li>
+      <li>
+        <a
+          href="/como-funciona"
+          title="Como Funciona"
+          class="inline-flex items-center gap-2 text-slate-400 text-sm font-medium transition-all duration-300 hover:text-slate-200"
+        >
+          <Icon name="menu/double-quotes" class="h-4 w-4" />
+          ¿Cómo Funciona?
+        </a>
+      </li>
+      <li>
+        <a
+          href="/noticias"
+          title="Noticias"
+          class="inline-flex items-center gap-2 text-slate-400 text-sm font-medium transition-all duration-300 hover:text-slate-200"
+        >
+          <Icon name="menu/news" class="h-4 w-4" />
+          Noticias
+        </a>
+      </li>
+      <li>
+        <a
+          href="/atencion-al-cliente/ayuda"
+          title="Ayuda"
+          class="inline-flex items-center gap-2 text-slate-400 text-sm font-medium transition-all duration-300 hover:text-slate-200"
+        >
+          <Icon name="menu/support" class="h-4 w-4" />
+          Ayuda
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="flex items-center gap-4">
+    <button
+      class="relative cursor-pointer rounded-full p-2 transition-all duration-300 hover:bg-slate-800"
+      title="Carrito de compras"
+    >
+      <Icon
+        name="ui/cart"
+        class="text-slate-300 h-5 w-5 transition-colors duration-300 hover:text-slate-100"
+      />
+      <span
+        class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-slate-600 text-xs text-slate-100 font-semibold"
+      >
+        0
+      </span>
+    </button>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="mobile-menu-btn"
+      class="relative cursor-pointer rounded-lg p-2 transition-all duration-300 hover:bg-slate-800 lg:hidden"
+      aria-label="Abrir menú"
+    >
+      <Icon name="menu/menu" class="text-slate-300 h-5 w-5" />
+    </button>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav
+    id="mobile-menu"
+    class="pointer-events-none fixed inset-0 z-50 bg-black/50 opacity-0 backdrop-blur-sm transition-opacity duration-300 lg:hidden"
+  >
+    <div
+      class="absolute top-0 right-0 h-full w-72 translate-x-full transform bg-slate-900 shadow-2xl transition-transform duration-300"
+    >
+      <div class="border-b border-slate-800 p-6 flex items-center justify-between">
+        <h6 class="text-slate-100 text-lg font-medium">Menú</h6>
+        <button
+          id="close-menu-btn"
+          class="rounded-lg p-2 transition-colors duration-300 hover:bg-slate-800"
+        >
+          <Icon name="menu/close" class="h-5 w-5 text-slate-400" />
+        </button>
+      </div>
+
+      <ul class="flex flex-col gap-1 p-6">
+        <li>
+          <a href="/diseñar-ahora" class="block px-4 py-3 text-slate-100 hover:bg-slate-800 rounded-lg transition-colors">
+            Diseña Ahora
+          </a>
+        </li>
+        <li>
+          <a href="/galeria" class="block px-4 py-3 text-slate-300 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors">
+            Galería
+          </a>
+        </li>
+        <li>
+          <a href="/como-funciona" class="block px-4 py-3 text-slate-300 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors">
+            ¿Cómo Funciona?
+          </a>
+        </li>
+        <li>
+          <a href="/noticias" class="block px-4 py-3 text-slate-300 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors">
+            Noticias
+          </a>
+        </li>
+        <li>
+          <a href="/atencion-al-cliente/ayuda" class="block px-4 py-3 text-slate-300 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors">
+            Ayuda
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<script>
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const closeMenuBtn = document.getElementById('close-menu-btn');
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.remove('opacity-0', 'pointer-events-none');
+    mobileMenu?.querySelector('div')?.classList.remove('translate-x-full');
+  });
+
+  closeMenuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.add('opacity-0', 'pointer-events-none');
+    mobileMenu?.querySelector('div')?.classList.add('translate-x-full');
+  });
+
+  mobileMenu?.addEventListener('click', (e) => {
+    if (e.target === mobileMenu) {
+      mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+      mobileMenu.querySelector('div')?.classList.add('translate-x-full');
+    }
+  });
+</script>

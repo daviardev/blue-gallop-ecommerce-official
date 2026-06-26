@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<browserconfig>
+    <msapplication>
+        <tile>
+            <square150x150logo src="/favicon-150x150.png"/>
+            <square310x310logo src="/favicon-310x310.png"/>
+            <wide310x150logo src="/favicon-310x150.png"/>
+            <square70x70logo src="/favicon-70x70.png"/>
+            <TileColor>#fff</TileColor>
+            <TileImage src="/favicon-144x144.png"/>
+            <name>Camisetas personalizadas, lleva tu estilo contigo • Blue Gallop S.A.S</name>
+            <description>Crea y lleva contigo tu camiseta personalizada, que es tan único como tú.</description>
+        </tile>
+    </msapplication>
+    <msapplication-config>
+        <search>
+            <param
+              name="msapplication-searchScope"
+              value="https://bluegallop.com.co/"
+            />
+        </search>
+    </msapplication-config>
+</browserconfig> 

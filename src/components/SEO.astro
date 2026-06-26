@@ -1,0 +1,190 @@
+---
+interface Props {
+  title: string; // Título de la página
+  description: string; // Descripción para SEO
+
+  canonicalURL?: string; // URL canónica
+  image?: string; // Imagen para redes sociales
+  type?: string; // Tipo de contenido
+
+  publishedTime?: string; // Fecha de publicación
+  modifiedTime?: string; // Fecha de modificación
+  author?: string; // Autor del artículo
+
+  noindex?: boolean; // Evitar que Google indexe
+  nofollow?: boolean; // Evitar que Google siga links
+}
+
+const {
+  title,
+  description,
+  canonicalURL = Astro.url.href,
+  image = "/og-image.png",
+  type = "website",
+  publishedTime,
+  modifiedTime,
+  author = "Blue Gallop S.A.S",
+  noindex = false,
+  nofollow = false,
+} = Astro.props;
+
+const canonical = new URL(canonicalURL, Astro.site || Astro.url);
+
+const robotsContent = [noindex ? "noindex" : "index", nofollow ? "nofollow" : "follow"].join(", ");
+
+const metaTags = [
+  { name: "robots", content: robotsContent },
+  { name: "theme-color", content: "#fff" },
+  { name: "apple-mobile-web-app-capable", content: "yes" },
+  { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+  { name: "apple-mobile-web-app-title", content: "Blue Gallop S.A.S" },
+  { name: "format-detection", content: "telephone=no" },
+  { name: "mobile-web-app-capable", content: "yes" },
+  { name: "geo.region", content: "CO" },
+  { name: "geo.placename", content: "Colombia" },
+  { name: "currency", content: "COP" },
+  { name: "author", content: author },
+  { name: "language", content: "es-CO" },
+  {
+    name: "viewport",
+    content: "width=device-width, initial-scale=1.0, maximum-scale=5.0",
+  },
+  { name: "X-UA-Compatible", content: "IE=edge" },
+];
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "ClothingStore",
+  name: "Blue Gallop S.A.S",
+  url: "https://bluegallop.com.co",
+  logo: "https://bluegallop.com.co/favicon.svg",
+  description:
+    "Crea tu camiseta personalizada única en Colombia. Diseña tu propio estilo, recibe tu camiseta personalizada en todo el país. Envío por Servientrega.",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "CO",
+    addressLocality: "Colombia",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    availableLanguage: "Spanish",
+  },
+  sameAs: ["https://www.facebook.com/bluegallop", "https://www.instagram.com/bluegallop"],
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Blue Gallop S.A.S",
+  url: "https://bluegallop.com.co",
+  description: "Crea tu camiseta personalizada única en Colombia",
+  publisher: {
+    "@type": "Organization",
+    name: "Blue Gallop S.A.S",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://bluegallop.com.co/favicon.svg",
+    },
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Inicio",
+      item: "https://bluegallop.com.co",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: title,
+      item: canonical.href,
+    },
+  ],
+};
+---
+
+<!-------------------------------
+     `    ``               `
+      ``  _ `      `       ``
+     `   |_| `  `` ``    `  `
+    ``  -___-_` `   ` --------------
+  ``   /      )      | This is fine |`
+ `____/| (0) (0)_()  |/-------------  `
+/|   | |   ^____)      ``      ``
+||   |_|    \_//     Uɔ````   `` ``
+||    || |    |    ========`  ``  ``
+||    || |    |      ||     ``   `
+||     \\_\   |\     ||   ```    `
+=========||====||    ||  ``       `
+  || ||   \Ɔ || \Ɔ   ||   ``    ``
+  || ||      ||      ||  `     ``
+--------------------------------->
+<meta name="description" content={description} />
+<meta name="keywords" content="camisetas personalizadas, Colombia, diseño, Blue Gallop" />
+
+<link rel="canonical" href={canonical.href} />
+
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonical.href} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={new URL(image, Astro.site || Astro.url).href} />
+<meta property="og:site_name" content="Blue Gallop S.A.S" />
+<meta property="og:locale" content="es_CO" />
+
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content={canonical.href} />
+<meta property="twitter:title" content={title} />
+<meta property="twitter:description" content={description} />
+<meta property="twitter:image" content={new URL(image, Astro.site || Astro.url).href} />
+
+{metaTags.map(tag => <meta name={tag.name} content={tag.content} />)}
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} is:inline />
+<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} is:inline />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} is:inline />
+
+{
+  type === "article" && publishedTime && (
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: title,
+        description: description,
+        author: {
+          "@type": "Organization",
+          name: author,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Blue Gallop S.A.S",
+          logo: {
+            "@type": "ImageObject",
+            url: "https://bluegallop.com.co/favicon.svg",
+          },
+        },
+        datePublished: publishedTime,
+        dateModified: modifiedTime || publishedTime,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": canonical.href,
+        },
+      })}
+    />
+  )
+}

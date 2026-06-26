@@ -1,0 +1,116 @@
+<div
+  id="custom-cursor-container"
+  class="pointer-events-none fixed top-0 left-0 z-9999 hidden md:block -translate-x-1/2 -translate-y-1/2"
+>
+  <div
+    id="custom-cursor"
+    class="flex items-center justify-center rounded-full border border-primary/40 text-primary transition-[width,height,background-color,border-color,opacity] duration-300 ease-out"
+    style="width: 16px; height: 16px;"
+  >
+    <div id="cursor-dot" class="h-1 w-1 rounded-full bg-primary/80"></div>
+  </div>
+</div>
+
+<style>
+  #custom-cursor-container {
+    will-change: transform;
+    mix-blend-mode: difference;
+    pointer-events: none;
+  }
+
+  #custom-cursor.pointer-hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+    opacity: 0.8;
+  }
+
+  #custom-cursor.pointer-hover #cursor-dot {
+    opacity: 0.2;
+    transform: scale(2);
+  }
+</style>
+
+<script>
+  function initJuicyCursor() {
+    const container = document.getElementById('custom-cursor-container');
+    const cursor = document.getElementById('custom-cursor');
+    if (!container || !cursor) return;
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let cursorX = 0;
+    let cursorY = 0;
+    let speed = 0;
+    let angle = 0;
+    
+    let lastX = 0;
+    let lastY = 0;
+
+    let currentHoverScale = 1;
+    let targetHoverScale = 1;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      
+      const target = e.target as HTMLElement;
+      const isPointer = window.getComputedStyle(target).cursor === 'pointer';
+      
+      if (isPointer || target.closest('a, button, [role="button"], input, select')) {
+        targetHoverScale = 3.5;
+        cursor.classList.add('pointer-hover');
+      } else {
+        targetHoverScale = 1;
+        cursor.classList.remove('pointer-hover');
+      }
+    });
+
+    const animate = () => {
+      // High reactivity Lerp (less lag)
+      const lerpFactor = 0.35;
+      cursorX += (mouseX - cursorX) * lerpFactor;
+      cursorY += (mouseY - cursorY) * lerpFactor;
+
+      // Smooth hover scale transition
+      currentHoverScale += (targetHoverScale - currentHoverScale) * 0.15;
+
+      // Speed & Velocity Calculation for Juice
+      const dx = cursorX - lastX;
+      const dy = cursorY - lastY;
+      speed = Math.sqrt(dx * dx + dy * dy);
+      
+      if (speed > 0.1) {
+        angle = Math.atan2(dy, dx) * (180 / Math.PI);
+      }
+
+      // Juicy Stretch (Velocity-based)
+      const stretch = Math.min(speed / 15, 0.5);
+      
+      // Combine scales: hover growth + movement stretch
+      const scaleX = currentHoverScale * (1 + stretch);
+      const scaleY = currentHoverScale * (1 - stretch);
+
+      container.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) rotate(${angle}deg)`;
+      cursor.style.transform = `scale(${scaleX}, ${scaleY})`;
+
+      lastX = cursorX;
+      lastY = cursorY;
+
+      requestAnimationFrame(animate);
+    };
+
+    animate();
+
+    // Handle clicks
+    document.addEventListener('mousedown', () => {
+      targetHoverScale *= 0.8;
+    });
+    document.addEventListener('mouseup', () => {
+      targetHoverScale /= 0.8;
+    });
+  }
+
+  // Init on load and after view transitions
+  document.addEventListener('astro:page-load', initJuicyCursor);
+  initJuicyCursor();
+</script>

@@ -1,0 +1,130 @@
+---
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout
+  title="Contacto • Blue Gallop"
+  description="Ponte en contacto con nuestro equipo de atención al cliente para cualquier consulta, sugerencia o asistencia."
+>
+  <article>
+    <div class="text-center mb-16">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/10 bg-primary/5 text-primary/60 text-sm mb-4">
+        ✉️ Hablemos
+      </span>
+      <h1>Programa una <span class="text-primary/95">consulta</span></h1>
+    </div>
+
+    <div class="bg-primary/2 border border-primary/10 backdrop-blur-sm rounded-3xl p-8 md:p-12 overflow-hidden relative">
+      <!-- Form decoration -->
+      <div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/5 blur-3xl rounded-full pointer-events-none"></div>
+      
+      <form id="contact-form" class="space-y-12 relative z-10">
+        <div class="flex flex-col items-center gap-6 text-xl md:flex-row md:flex-wrap md:justify-center">
+          <span class="text-primary/70">Hola, mi nombre es</span>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            required
+            placeholder="Escribe aquí"
+            class="focus:border-blue-500 min-w-[200px] flex-1 border-0 border-b-2 border-primary/20 bg-transparent px-2 py-2 text-center text-primary focus:ring-0 focus:outline-none placeholder:text-primary/20"
+          />
+          <span class="text-primary/70">y estoy buscando</span>
+          <select
+            id="tipo-solicitud"
+            name="tipo-solicitud"
+            required
+            class="focus:border-blue-500 min-w-[200px] flex-1 border-0 border-b-2 border-primary/20 bg-transparent px-2 py-2 text-center text-primary focus:ring-0 focus:outline-none appearance-none cursor-pointer"
+          >
+            <option value="" class="bg-slate-950">Seleccionar tipo</option>
+            <option value="información-productos" class="bg-slate-950">Información sobre productos</option>
+            <option value="estado-pedido" class="bg-slate-950">Estado de mi pedido</option>
+            <option value="personalización" class="bg-slate-950">Servicios de personalización</option>
+            <option value="problema-pedido" class="bg-slate-950">Problema con un pedido</option>
+            <option value="devolución" class="bg-slate-950">Devolución o cambio</option>
+            <option value="facturación" class="bg-slate-950">Consulta de facturación</option>
+            <option value="envío" class="bg-slate-950">Información de envío</option>
+            <option value="otro" class="bg-slate-950">Otro</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col items-center gap-6 text-xl md:flex-row md:justify-center">
+          <span class="text-primary/70">Ponte en contacto conmigo en</span>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            placeholder="tu@email.com"
+            class="focus:border-blue-500 min-w-[250px] flex-1 border-0 border-b-2 border-primary/20 bg-transparent px-2 py-2 text-center text-primary focus:ring-0 focus:outline-none placeholder:text-primary/20"
+          />
+          <span class="text-primary/70">!</span>
+        </div>
+
+        <div class="mt-8 text-left max-w-2xl mx-auto">
+          <label for="mensaje" class="mb-4 block text-sm font-medium text-primary/40 uppercase tracking-widest">
+            Detalles adicionales
+          </label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="4"
+            placeholder="¿Cómo podemos ayudarte hoy?"
+            class="focus:border-blue-500 focus:ring-blue-500 block w-full resize-none rounded-2xl border border-primary/10 bg-primary/5 px-6 py-4 text-primary placeholder:text-primary/20 sm:text-base focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-center gap-3">
+          <input
+            type="checkbox"
+            id="terminos"
+            name="terminos"
+            required
+            class="accent-blue-500 h-5 w-5 rounded border-primary/20 bg-primary/5 cursor-pointer"
+          />
+          <label for="terminos" class="text-sm text-primary/50 cursor-pointer hover:text-primary/70 transition-colors">
+            Acepto el tratamiento de mis datos personales.
+          </label>
+        </div>
+
+        <div class="flex justify-center pt-8">
+          <button
+            type="submit"
+            class="group inline-flex items-center gap-3 rounded-full bg-blue-500 px-10 py-5 font-bold text-white transition-all hover:scale-105 hover:bg-blue-600 active:scale-95 shadow-xl shadow-blue-500/20"
+          >
+            <span>Enviar consulta</span>
+            <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </article>
+
+  <script>
+    document.getElementById("contact-form")?.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const target = e.target as HTMLFormElement;
+      const formData = new FormData(target);
+      
+      const nombre = formData.get("nombre") as string;
+      const email = formData.get("email") as string;
+      const tipoSolicitud = formData.get("tipo-solicitud") as string;
+      const mensaje = formData.get("mensaje") as string;
+      const terminos = formData.get("terminos");
+
+      if (!nombre || !email || !tipoSolicitud || !terminos) {
+        alert("Por favor, completa todos los campos requeridos.");
+        return;
+      }
+
+      const subject = encodeURIComponent(`Consulta: ${tipoSolicitud.replace("-", " ")} - Blue Gallop`);
+      const body = encodeURIComponent(`Nombre: ${nombre}\nEmail: ${email}\n\nDetalles:\n${mensaje}`);
+      
+      window.open(`mailto:hola@bluegallop.co?subject=${subject}&body=${body}`);
+      alert("¡Gracias! Se abrirá tu aplicación de correo.");
+      target.reset();
+    });
+  </script>
+</Layout>

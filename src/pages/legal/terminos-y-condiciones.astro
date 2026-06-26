@@ -1,0 +1,27 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import DynamicToc from "@/components/dynamic-tot";
+import { Content } from "@/contents/legal/terminos-y-condiciones.mdx";
+---
+
+<Layout
+  title="Términos y condiciones • Blue Gallop"
+  description="Lee los términos y condiciones que rigen el uso del sitio de Blue Gallop."
+>
+  <article>
+    <div class="text-center mb-16">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/10 bg-primary/5 text-primary/60 text-sm mb-4">
+        ⚖️ Marco Legal
+      </span>
+      <h1 class="text-primary mb-6 text-3xl leading-tight font-medium tracking-tight uppercase md:text-4xl lg:text-5xl">
+        Términos y <span class="text-primary/40 font-bold">Condiciones</span>
+      </h1>
+    </div>
+
+    <DynamicToc title="Acuerdos y reglas" client:load />
+
+    <div class="mt-12">
+      <Content />
+    </div>
+  </article>
+</Layout>

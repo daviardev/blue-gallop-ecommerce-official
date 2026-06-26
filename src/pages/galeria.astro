@@ -1,0 +1,429 @@
+---
+import { Image } from "astro:assets";
+
+import Layout from "@/layouts/Layout.astro";
+
+---
+
+<Layout
+  title="Galería de Diseños - Blue Gallop"
+  description="Descubre camisetas únicas creadas por nuestra comunidad. Inspírate, comparte y crea tu propio diseño personalizado."
+  type="article"
+  canonicalURL="https://bluegallop.com.co/galeria"
+  noindex
+  nofollow
+>
+  <!-- <link rel="preload" as="image" href={galleryData[0]?.image} slot="head" />
+  <link rel="dns-prefetch" href="//images.unsplash.com" slot="head" />
+  <link rel="preconnect" href="https://images.unsplash.com" slot="head" /> -->
+
+  <section class="relative mx-auto flex flex-col px-4 py-12 lg:flex-row">
+    <div class="flex w-full flex-col p-4 lg:w-1/2 lg:p-16">
+      <div class="-ml-2">
+        <h1 class="mb-8 text-3xl font-bold md:text-5xl lg:mb-12 lg:text-6xl text-primary/95">
+          Descubre <span class="text-primary/60">&</span> Comparte <span class="text-primary/60">Camisetas</span> Únicas
+        </h1>
+
+        <a
+          href="/diseñar-ahora"
+          class="hover:bg-primary/10 mb-8 inline-flex w-fit cursor-pointer items-center gap-3 border-2 border-primary/20 bg-primary/5 px-6 py-4 text-sm font-semibold tracking-wide text-primary/80 transition-all duration-300 hover:translate-x-1 hover:border-primary/40 hover:text-primary lg:mb-16 rounded-xl backdrop-blur-sm"
+        >
+          Crear Diseño <span>→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="h-screen w-full overflow-y-auto p-4 lg:w-1/2 lg:p-16">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <!-- <div class="flex flex-col gap-5">
+          {
+           galleryData.slice(0, Math.ceil(galleryData.length / 2)).map((design, index) => (
+              <div
+                class={`gallery-item transform cursor-pointer transition-transform duration-300 hover:scale-105 ${index % 2 === 0 ? "mt-0" : "mt-10"}`}
+                data-design-id={design.id}
+              >
+                <div class="group relative overflow-hidden rounded-xl">
+                  <Image
+                    src={design.image}
+                    alt={design.title}
+                    class="h-80 w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    width={400}
+                    height={500}
+                    loading={index <= 1 ? "eager" : "lazy"}
+                    fetchpriority={index === 0 ? "high" : "auto"}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    quality={85}
+                  />
+                  <div class="absolute inset-0 from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <div class="absolute top-4 left-4 flex -translate-y-2 transform items-center gap-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <span class="text-red-400">♥</span>
+                      <span class="text-sm font-semibold text-white">{design.likes}</span>
+                    </div>
+                    <div class="absolute top-4 right-4 flex h-12 w-12 -translate-y-2 transform items-center justify-center rounded-full bg-white/90 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 hover:scale-110 hover:bg-white">
+                      <span class="text-xl font-bold">↗</span>
+                    </div>
+                    <div class="absolute right-4 bottom-4 left-4 flex translate-y-2 transform items-center justify-between opacity-0 transition-all delay-100 duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <span class="text-sm font-semibold text-white">{design.title}</span>
+                      <button class="cursor-pointer text-lg text-white transition-colors hover:text-red-400">
+                        ♥
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="flex flex-col gap-5">
+          {
+            galleryData.slice(Math.ceil(galleryData.length / 2)).map((design, index) => (
+              <div
+                class={`gallery-item transform cursor-pointer transition-transform duration-300 hover:scale-105 ${index % 2 === 0 ? "mt-10" : "mt-0"}`}
+                data-design-id={design.id}
+              >
+                <div class="group relative overflow-hidden rounded-xl">
+                  <Image
+                    src={design.image}
+                    alt={design.title}
+                    class="h-80 w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    loading={index <= 1 ? "eager" : "lazy"}
+                    fetchpriority={index === 0 ? "high" : "auto"}
+                    width={400}
+                    height={500}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    quality={85}
+                  />
+                  <div class="absolute inset-0 from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <div class="absolute top-4 left-4 flex -translate-y-2 transform items-center gap-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <span class="text-red-400">♥</span>
+                      <span class="text-sm font-semibold text-white">{design.likes}</span>
+                    </div>
+                    <div class="absolute top-4 right-4 flex h-12 w-12 -translate-y-2 transform items-center justify-center rounded-full bg-white/90 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 hover:scale-110 hover:bg-white">
+                      <span class="text-xl font-bold">↗</span>
+                    </div>
+                    <div class="absolute right-4 bottom-4 left-4 flex translate-y-2 transform items-center justify-between opacity-0 transition-all delay-100 duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <span class="text-sm font-semibold text-white">{design.title}</span>
+                      <button class="cursor-pointer text-lg text-white transition-colors hover:text-red-400">
+                        ♥
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div> -->
+      </div>
+    </div>
+  </section>
+
+  <div
+    id="designModal"
+    class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/90 p-2 sm:p-4 lg:p-10"
+  >
+    <div
+      class="modal-content relative mx-auto h-screen w-full max-w-6xl rounded-3xl bg-slate-900/90 border border-white/10 backdrop-blur-2xl lg:h-auto overflow-hidden shadow-2xl"
+    >
+      <button
+        id="closeModal"
+        class="absolute top-4 right-4 z-10 cursor-pointer text-2xl text-primary/40 transition-colors hover:text-primary lg:top-8 lg:right-8 lg:text-3xl"
+        >&times;</button
+      >
+
+      <div class="grid min-h-full grid-cols-1 lg:min-h-[600px] lg:grid-cols-2">
+        <div
+          class="flex flex-col gap-4 rounded-3xl bg-white/5 p-4 lg:gap-8 lg:rounded-r-none lg:p-10"
+        >
+          <div class="flex min-h-[250px] flex-1 items-center justify-center lg:min-h-[400px]">
+            <Image
+              id="modalImage"
+              src="https://via.placeholder.com/400x500"
+              alt="Diseño"
+              class="h-full max-h-[300px] w-full rounded-xl object-contain shadow-lg lg:max-h-[500px]"
+              width={400}
+              height={500}
+              loading="lazy"
+              sizes="(max-width: 768px) 90vw, (max-width: 1024px) 60vw, 40vw"
+              quality={90}
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-6 p-4 lg:gap-8 lg:p-10">
+          <div class="border-b border-white/5 pb-5">
+            <h2 id="modalTitle" class="mb-3 text-2xl font-bold text-primary lg:text-4xl"></h2>
+            <div class="flex items-center gap-4">
+              <span class="flex items-center gap-1 text-primary/60">
+                <span class="cursor-pointer text-red-400">♥</span>
+                <span id="modalLikes"></span>
+                <span class="text-sm text-primary/40">likes</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white/5 p-6 border border-white/5">
+            <blockquote id="userQuote" class="leading-relaxed text-primary/70 italic"></blockquote>
+          </div>
+
+          <div>
+            <h3 class="mb-3 text-sm font-semibold text-primary/80 uppercase tracking-wider">Elementos utilizados:</h3>
+            <div id="elementsList" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="mt-auto">
+            <div class="mb-5 flex items-center gap-3 border-b border-white/5 pb-5 text-primary/40">
+              <span class="text-sm">Compartir:</span>
+              <button
+                class="h-9 w-9 cursor-pointer rounded-lg bg-red-500/20 text-red-400 font-bold border border-red-500/30 transition-all hover:scale-110 hover:bg-red-500/30"
+                title="Descargar PDF">📄</button
+              >
+              <button
+                class="h-9 w-9 cursor-pointer rounded-lg bg-white/5 text-primary/60 transition-all border border-white/10 hover:scale-110 hover:bg-white/10"
+                title="Copiar enlace">🔗</button
+              >
+            </div>
+
+            <div class="flex gap-4">
+              <button
+                class="flex-1 cursor-pointer rounded-lg bg-white/5 border border-white/10 px-6 py-3 font-semibold text-primary/80 transition-all hover:bg-white/10"
+              >
+                Editar Diseño
+              </button>
+              <button
+                class="flex-1 cursor-pointer rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-blue-500 shadow-lg shadow-blue-600/20"
+              >
+                Comprar - <span id="designPrice"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- <script define:vars={{ galleryData }}>
+    const designs = galleryData;
+
+    function openModal(designId) {
+      const design = designs.find(d => d.id === designId);
+      if (!design) {
+        console.error("Design no encontrado:", designId);
+        return;
+      }
+
+      const modal = document.getElementById("designModal");
+      if (!modal) {
+        return;
+      }
+
+      const modalImage = document.getElementById("modalImage");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalLikes = document.getElementById("modalLikes");
+      const userQuote = document.getElementById("userQuote");
+      const elementsList = document.getElementById("elementsList");
+      const designPrice = document.getElementById("designPrice");
+
+      if (modalImage && modalImage.tagName === "IMG") {
+        modalImage.src = design.image;
+        modalImage.alt = design.title;
+      }
+      if (modalTitle) modalTitle.textContent = design.title;
+      if (modalLikes) modalLikes.textContent = design.likes.toString();
+      if (userQuote) userQuote.textContent = design.user.quote;
+      if (designPrice) {
+        // Formato de moneda colombiana
+        const priceFormatted = new Intl.NumberFormat("es-CO", {
+          style: "currency",
+          currency: "COP",
+          minimumFractionDigits: 0,
+        })
+          .format(design.price)
+          .replace("COP", "")
+          .trim();
+        designPrice.textContent = priceFormatted;
+      }
+
+      if (elementsList) {
+        elementsList.innerHTML = design.elements
+          .map(
+            element =>
+              `<span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs">${element}</span>`
+          )
+          .join("");
+      }
+
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("designModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        document.body.style.overflow = "auto";
+      }
+    }
+
+    function initializeGallery() {
+      document.querySelectorAll(".gallery-item").forEach(item => {
+        const newItem = item.cloneNode(true);
+        item.parentNode.replaceChild(newItem, item);
+      });
+
+      document.querySelectorAll(".gallery-item").forEach(item => {
+        item.addEventListener("click", function () {
+          const designId = this.getAttribute("data-design-id");
+          if (designId) openModal(designId);
+        });
+      });
+
+      const closeBtn = document.getElementById("closeModal");
+      if (closeBtn) {
+        closeBtn.addEventListener("click", closeModal);
+      }
+
+      const modalOverlay = document.getElementById("designModal");
+      if (modalOverlay) {
+        modalOverlay.addEventListener("click", function (e) {
+          if (e.target === this) closeModal();
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeModal();
+      });
+    }
+
+    // Optimización: Pre-conectar con Unsplash para imágenes futuras
+    function preconnectUnsplash() {
+      const link = document.createElement("link");
+      link.rel = "preconnect";
+      link.href = "https://images.unsplash.com";
+      document.head.appendChild(link);
+    }
+
+    // Optimización: Lazy loading inteligente con Intersection Observer
+    function setupIntelligentLoading() {
+      if ("IntersectionObserver" in window) {
+        const imageObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const img = entry.target.querySelector("img");
+                if (img && img.dataset.src) {
+                  img.src = img.dataset.src;
+                  img.classList.remove("opacity-0");
+                  img.classList.add("opacity-100");
+                  observer.unobserve(entry.target);
+                }
+              }
+            });
+          },
+          {
+            rootMargin: "50px 0px",
+            threshold: 0.1,
+          }
+        );
+
+        // Observar elementos de galería para carga inteligente
+        document.querySelectorAll(".gallery-item").forEach(item => {
+          imageObserver.observe(item);
+        });
+      }
+    }
+
+    function initializeOptimizations() {
+      preconnectUnsplash();
+      setupIntelligentLoading();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => {
+        initializeGallery();
+        initializeOptimizations();
+      });
+    } else {
+      initializeGallery();
+      initializeOptimizations();
+    }
+
+    document.addEventListener("astro:page-load", () => {
+      initializeGallery();
+      initializeOptimizations();
+    });
+  </script> -->
+
+  <style>
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-column {
+      height: calc(100vh - 8rem);
+    }
+
+    @media (max-width: 1024px) {
+      .gallery-column {
+        height: auto;
+        min-height: 60vh;
+      }
+    }
+
+    #designModal {
+      backdrop-filter: blur(8px);
+    }
+
+    #modalImage {
+      transition: all 0.3s ease;
+    }
+
+    .gallery-item img {
+      aspect-ratio: 4/5;
+      object-fit: cover;
+    }
+
+    @media (max-width: 1024px) {
+      #designModal {
+        padding: 0;
+      }
+
+      #designModal .modal-content {
+        border-radius: 0;
+        height: 100vh;
+        max-width: 100%;
+        max-height: 100vh;
+      }
+
+      #designModal .grid {
+        grid-template-columns: 1fr;
+        min-height: 100vh;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .gallery-item {
+        margin-top: 0 !important;
+      }
+
+      #modalImage {
+        max-height: 300px !important;
+      }
+    }
+
+    .modal-content {
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Mejoras para cursor pointer */
+    .cursor-pointer {
+      cursor: pointer;
+    }
+  </style>
+</Layout>

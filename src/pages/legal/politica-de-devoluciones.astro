@@ -1,0 +1,27 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { Content } from "@/contents/legal/politica-de-devoluciones.mdx";
+import DynamicToc from "@/components/dynamic-tot";
+---
+
+<Layout 
+  title="Política de Devoluciones • Blue Gallop" 
+  description="Consulta nuestra política de cambios, devoluciones y garantías."
+>
+  <article>
+    <div class="text-center mb-16">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/10 bg-primary/5 text-primary/60 text-sm mb-4">
+        🔄 Cambios y Garantías
+      </span>
+      <h1 class="text-primary mb-6 text-3xl leading-tight font-medium tracking-tight uppercase md:text-4xl lg:text-5xl">
+        Política de <span class="text-primary/40 font-bold">Devoluciones</span>
+      </h1>
+    </div>
+
+    <DynamicToc title="Guía de devoluciones" client:load />
+
+    <div class="mt-12">
+      <Content />
+    </div>
+  </article>
+</Layout>

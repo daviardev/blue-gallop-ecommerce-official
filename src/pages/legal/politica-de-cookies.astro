@@ -1,0 +1,25 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { Content } from "@/contents/legal/politica-de-cookies.mdx";
+import DynamicToc from "@/components/dynamic-tot";
+---
+
+<Layout 
+  title="Política de Cookies • Blue Gallop" 
+  description="Conoce cómo utilizamos las cookies en Blue Gallop."
+>
+  <article>
+    <div class="text-center mb-16">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/10 bg-primary/5 text-primary/60 text-sm mb-4">
+        🍪 Privacidad Digital
+      </span>
+      <h1 class="font-medium uppercase">Política de <span class="text-primary/40 font-bold">Cookies</span></h1>
+    </div>
+
+    <DynamicToc title="Política de Cookies" client:load />
+
+    <div class="mt-12">
+      <Content />
+    </div>
+  </article>
+</Layout>

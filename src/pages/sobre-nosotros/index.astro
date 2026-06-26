@@ -1,0 +1,25 @@
+---
+import AboutUs from "@/contents/sobre-nosotros.mdx";
+import DynamicToc from "@/components/dynamic-tot";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout
+  title="Sobre Nosotros • Blue Gallop"
+  description="Conoce más sobre Blue Gallop, nuestra historia, misión y valores."
+>
+  <article>
+    <div class="text-center mb-16">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/10 bg-primary/5 text-primary/60 text-sm mb-4">
+        👋 Conocenos
+      </span>
+      <h1>Sobre <span class="text-primary/90">Nosotros</span></h1>
+    </div>
+
+    <DynamicToc title="Nuestra historia" client:load />
+
+    <div class="mt-12">
+      <AboutUs />
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,37 @@
+---
+import MaterialSection from "@/components/ui/MaterialSection";
+import StorySection from "@/components/ui/StorySection";
+import Testimonials from "@/components/ui/Testimonials";
+import TShirtEditor from "@/components/ui/TShirtEditor";
+import FullEditor from "@/components/ui/FullEditor";
+import DynamicElements from "@/components/ui/DynamicElements";
+
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout
+  title="Camisetas personalizadas, lleva tu estilo contigo"
+  description="Crea y lleva contigo tu camiseta personalizada, que es tan único como tú"
+  canonicalURL="https://www.bluegallop.com.co"
+  image="/home-og.jpg"
+  type="website"
+>
+  <section class="relative min-h-screen w-full flex flex-col">
+     <div class="max-w-5xl mx-auto text-center">
+        <span class="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/10 bg-primary/5 text-primary/60 text-sm">
+          👕 Más de 100+ diseños creados
+        </span>
+      </div>
+
+    
+    {/* New Interactive Sections */}
+    <TShirtEditor client:load />
+
+    <MaterialSection client:idle />
+    <StorySection client:idle />
+    <FullEditor client:load />
+    <DynamicElements client:load />
+    <Testimonials client:idle />
+  </section>
+</Layout>
+

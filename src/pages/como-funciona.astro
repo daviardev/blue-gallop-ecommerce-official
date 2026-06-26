@@ -1,0 +1,25 @@
+---
+import DynamicToc from "@/components/dynamic-tot";
+import ComoFuncionaContent from "@/contents/como-funciona.mdx";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout
+  title="Cómo Funciona • Blue Gallop"
+  description="Descubre lo fácil que es crear tu camiseta personalizada con Blue Gallop. Proceso paso a paso desde el diseño hasta tu puerta."
+>
+  <article>
+    <div class="text-center mb-16">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/10 bg-primary/5 text-primary/60 text-sm mb-4">
+        🚀 Proceso Creativo
+      </span>
+      <h1>Cómo <span class="text-primary/90">Funciona</span></h1>
+    </div>
+
+    <DynamicToc title="Cómo Funciona" client:load />
+
+    <div class="mt-12">
+      <ComoFuncionaContent />
+    </div>
+  </article>
+</Layout>

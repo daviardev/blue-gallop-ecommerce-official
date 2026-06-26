@@ -1,0 +1,32 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import CommandHelper from "@/components/CommandHelper.tsx";
+---
+
+<Layout
+  title="Ayuda • Blue Gallop"
+  description="Encuentra respuestas rápidas y asistencia para resolver tus dudas sobre pedidos, envío, devoluciones y mucho más."
+>
+  <article>
+    <div class="mb-16 text-center">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/10 bg-primary/5 text-primary/60 text-sm mb-4">
+        🙋 Centro de Soporte
+      </span>
+      <h1>Hola, ¿Cómo podemos <span class="text-primary/90">ayudarte?</span></h1>
+      <p class="mx-auto max-w-xl text-primary/60">
+        Bienvenido al <strong>Centro de Comando Blue Gallop</strong>. Tu herramienta todo-en-uno
+        para navegar, buscar y gestionar tu experiencia en nuestra tienda.
+      </p>
+      
+      <div class="mt-8 flex flex-wrap justify-center gap-3 text-sm">
+        <span class="px-4 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-primary/50">🎯 Búsqueda inteligente</span>
+        <span class="px-4 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-primary/50">⚡ Acciones rápidas</span>
+        <span class="px-4 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-primary/50">📞 Contacto directo</span>
+      </div>
+    </div>
+
+    <div class="mb-12 flex justify-center">
+      <CommandHelper client:load />
+    </div>
+  </article>
+</Layout>

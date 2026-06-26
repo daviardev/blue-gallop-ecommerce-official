@@ -1,0 +1,38 @@
+# build output
+dist/
+
+# generated types
+.astro/
+.vscode/
+
+# dependencies
+node_modules/
+pnpm-lock.yaml
+pnpm-workspace.yaml
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tsconfig.tsbuildinfo
+
+# environment variables
+.env
+.env.production
+
+# Readme check
+CHECKLIST_FINAL_SEO.md
+ECOMMERCE_SEO_GUIDE.md
+IMAGENES_NEEDED.md
+OG_IMAGES_GUIDE.md
+SEO_GUIDE.md
+SEO-COMPONENTE.md
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+.vercel/
+/db

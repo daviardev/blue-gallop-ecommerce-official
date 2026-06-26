@@ -1,0 +1,25 @@
+---
+import DynamicToc from "@/components/dynamic-tot.tsx";
+import EnviosYDevolucionesContent from "@/contents/envios-y-devoluciones.mdx";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout
+  title="Envíos y Devoluciones • Blue Gallop"
+  description="Política de envíos y devoluciones de Blue Gallop. Conoce nuestros tiempos de entrega, costos de envío y garantías."
+>
+  <article>
+    <div class="text-center mb-16 underline-offset-8">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/10 bg-primary/5 text-primary/60 text-sm mb-4">
+        🚚 Logística y Garantía
+      </span>
+      <h1 class="text-4xl font-medium uppercase text-primary mb-12">Envíos y <span class="text-primary/60 font-bold">Devoluciones</span></h1>
+    </div>
+
+    <DynamicToc title="Secciones disponibles" client:load />
+
+    <div class="mt-12">
+      <EnviosYDevolucionesContent />
+    </div>
+  </article>
+</Layout>
